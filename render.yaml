@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: insurance-actuarial-pricing
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: INSURANCE_API_KEY
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/insurance_quotes.db

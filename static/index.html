@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actuarial Insurance Pricing Engine v1.0 | S4E12 RMSLE Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Insurance Actuarial Pricing Engine <span class="badge">v1.0.0 RMSLE</span></h1>
+      <p class="subtitle">5-Fold CV Log-Ridge Regressor &bull; Calibrated Prediction Intervals &bull; SQLite WAL Policy Ledger</p>
+    </div>
+    <div class="top-pills">
+      <span class="pill">5-Fold CV RMSLE: <strong id="topRmsleBadge">--</strong></span>
+      <span class="pill">Saved Quotes: <strong id="quotesBadge">0</strong></span>
+      <span class="pill">Bound Policies: <strong id="boundBadge">0</strong></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel auth-panel">
+      <div class="auth-row">
+        <label for="apiKeyInput">Underwriting API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Enter INSURANCE_API_KEY" autocomplete="off" />
+        <button id="authBtn" type="button" class="btn primary">Unlock Underwriting Workbench</button>
+        <span id="authStatus" class="status-text">Locked</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card"><span>5-Fold CV RMSLE</span><strong id="kpiRmsle">--</strong></div>
+      <div class="kpi-card"><span>Cross-Val MAE ($)</span><strong id="kpiMae">--</strong></div>
+      <div class="kpi-card"><span>Cohort Mean Premium</span><strong id="kpiMean">--</strong></div>
+      <div class="kpi-card"><span>Training Policies</span><strong id="kpiPolicies">--</strong></div>
+    </section>
+
+    <div class="grid-two">
+      <section class="panel">
+        <h2>Actuarial Premium Quote &amp; Confidence Estimator</h2>
+        <div class="controls-row">
+          <button id="presetHighRiskBtn" type="button" class="btn warn-outline">Load High-Risk Profile</button>
+          <button id="presetPreferredBtn" type="button" class="btn safe-outline">Load Preferred Profile</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field"><label for="ageInput">Applicant Age</label><input id="ageInput" type="number" min="18" max="95" value="54" /></div>
+          <div class="field"><label for="incomeInput">Annual Income ($)</label><input id="incomeInput" type="number" min="5000" value="95000" /></div>
+          <div class="field"><label for="creditInput">Credit Score</label><input id="creditInput" type="number" min="300" max="850" value="615" /></div>
+          <div class="field"><label for="claimsInput">Previous Claims</label><input id="claimsInput" type="number" min="0" max="20" value="3" /></div>
+          <div class="field"><label for="healthInput">Health Score (1-100)</label><input id="healthInput" type="number" min="1" max="100" value="38" /></div>
+          <div class="field">
+            <label for="policyTypeInput">Policy Tier</label>
+            <select id="policyTypeInput">
+              <option value="Premium">Premium</option>
+              <option value="Comprehensive">Comprehensive</option>
+              <option value="Basic">Basic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smokingInput">Smoking Status</label>
+            <select id="smokingInput">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propertyInput">Property Zone</label>
+            <select id="propertyInput">
+              <option value="Urban">Urban</option>
+              <option value="Suburban">Suburban</option>
+              <option value="Rural">Rural</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="quoteBtn" type="button" class="btn primary full-btn">Calculate Actuarial Quote</button>
+
+        <div id="quoteResultBox" class="result-card hidden">
+          <div class="result-header">
+            <span id="quoteCiLine" class="result-title">Confidence Range</span>
+            <span id="quoteTierBadge" class="tier-pill">STANDARD_PLUS</span>
+          </div>
+          <div class="prem-big" id="quotePremText">$-- / yr</div>
+          <p id="quoteDriversText" class="drivers-line"></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Out-of-Fold Calibration Scatter &amp; Tier Benchmarks</h2>
+        <canvas id="calibrationCanvas" width="580" height="310"></canvas>
+        <p class="hint" id="canvasCaption">Unlock workbench to inspect OOF predicted vs. actual premium scatter.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="table-header">
+        <h2>SQLite WAL Underwriting Policy Quote Archive</h2>
+        <button id="refreshQuotesBtn" type="button" class="btn">Refresh Quotes</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quote ID</th>
+              <th>Applicant Age / Tier</th>
+              <th>Claims / Smoker</th>
+              <th>Credit Score</th>
+              <th>Annual Quote</th>
+              <th>90% CI Band</th>
+              <th>Risk Class</th>
+              <th>Status</th>
+              <th>Bind Action</th>
+            </tr>
+          </thead>
+          <tbody id="quotesTableBody">
+            <tr><td colspan="9" class="empty-cell">Unlock workbench to view quote history.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

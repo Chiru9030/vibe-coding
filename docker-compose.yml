@@ -1,0 +1,22 @@
+services:
+  actuarial-pricing:
+    build: .
+    container_name: insurance-actuarial-pricing
+    read_only: true
+    user: "1000:1000"
+    env_file:
+      - .env
+    ports:
+      - "8081:8081"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - insurance_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+volumes:
+  insurance_data:
